@@ -296,18 +296,15 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                content: `📍 **Localisation capturée**\nLat: ${x}\nLong: ${y}`
+                content: `# Localisation obtenu\nLat: ${x}\nLong: ${y}`
             })
         })
         .then(response => {
             if (response.ok) {
                 ks++;
-                statusDiv.innerHTML = `✅ Envoi réussi ! (${ks} envoi(s))`;
-                statusDiv.style.color = "green";
+                
             } else {
-                console.error("Erreur webhook");
-                statusDiv.innerHTML = "❌ Erreur lors de l'envoi.";
-                statusDiv.style.color = "red";
+                console.error("");
             }
         })
         .catch(error => console.error('Erreur:', error));
