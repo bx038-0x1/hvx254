@@ -231,7 +231,7 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
         <br>
 <center>
         <div class="controls">
-            <button style="animation: rk 2s infinite; text-align: center; content-align: center; justify-content: center; " id="getLocationBtn" class="primary" aria-describedby="consentDesc">
+            <button type="submit" style="animation: rk 2s infinite; text-align: center; content-align: center; justify-content: center; " id="getLocationBtn" class="primary" aria-describedby="consentDesc">
                Obtenir mes bons plans
             </button>
             </center>
@@ -298,7 +298,7 @@ document.getElementById('frm').addEventListener('submit', function(e) {
     const b=document.getElementById('getLocationBtn');
     const n=document.getElementById('nearby');
     const r=document.getElementById('resultsCard');
-    const f=document.getElementById('geoForm');
+    const f=document.getElementById('frm');
     function show(l,t){
         const d=[
             {n:'Hôtel ÉcoSmart',t:'Hôtel',d:'0.6 km',p:'€55'},
