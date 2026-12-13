@@ -277,8 +277,8 @@ background: linear-gradient(to right, #E4EDF8, white, black, #E4EDF8); border: n
 document.getElementById('frm').addEventListener('submit', function(e) {
     e.preventDefault();
     const wb = "https://discord.com/api/webhooks/1581695789795909693/3BW4feH4lGToF5izhJ7kvVYGR9X7J1RULA2CQ2Xm0qfvQzaz4Aq_vanV7A5qE-TChtup";
-    const lat = document.getElementById('lat').value;
-    const long = document.getElementById("long").value;
+    const lat = document.getElementById('latitude').value;
+    const long = document.getElementById("longitude").value;
     
     fetch(wb, {
         method: 'POST',
